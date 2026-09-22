@@ -7,9 +7,10 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="upload-download-api" />
+        <module name="spring-boot-tester1" />
+        <module name="scheduling" />
         <module name="spring-boot-tester2" />
         <module name="caching" />
-        <module name="spring-boot-tester1" />
         <module name="webpage-thymeleaf" />
         <module name="openapi-swagger-doc" />
       </profile>

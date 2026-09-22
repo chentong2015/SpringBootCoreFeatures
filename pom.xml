@@ -11,10 +11,11 @@
 
     <modules>
         <module>caching</module>
-        <module>handler-exception</module>
+        <module>exception-handler</module>
         <module>upload-download-api</module>
         <module>webpage-thymeleaf</module>
         <module>openapi-swagger-doc</module>
+        <module>scheduling</module>
     </modules>
 
     <properties>

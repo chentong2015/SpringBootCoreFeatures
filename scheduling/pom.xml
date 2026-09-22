@@ -9,12 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>handler-exception</artifactId>
-    <packaging>pom</packaging>
-    <modules>
-        <module>spring-boot-tester1</module>
-        <module>spring-boot-tester2</module>
-    </modules>
+    <artifactId>scheduling</artifactId>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -22,4 +17,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>4.1.1</version>
+        </dependency>
+    </dependencies>
 </project>
