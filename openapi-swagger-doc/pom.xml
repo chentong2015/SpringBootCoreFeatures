@@ -49,7 +49,8 @@
             <version>9.0.0.CR1</version>
         </dependency>
 
-        <!-- TODO. 使用spring-restdocs来测试springdoc-openapi注解 -->
+        <!-- TODO. springdoc-openapi注解的测试API
+         Create accurate documentation for RESTful APIs and test -->
         <dependency>
             <groupId>org.springframework.restdocs</groupId>
             <artifactId>spring-restdocs-core</artifactId>
