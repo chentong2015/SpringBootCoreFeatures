@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import swagger.model.Product;
+import swagger.swagger.AutomationApi;
 
 import java.util.List;
 
@@ -28,6 +29,7 @@ public class ApiDocController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @AutomationApi
     @Operation(summary = "POST", description = "New User Creation")
     @PostMapping("/user/creation")
     public ResponseEntity<String> createUser(String user) {

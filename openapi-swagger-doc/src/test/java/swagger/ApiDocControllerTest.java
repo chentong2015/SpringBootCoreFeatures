@@ -21,6 +21,7 @@ import static org.springframework.restdocs.mockmvc.MockMvcRestDocumentation.docu
 import static org.springframework.restdocs.operation.preprocess.Preprocessors.*;
 import static org.springframework.restdocs.payload.PayloadDocumentation.fieldWithPath;
 import static org.springframework.restdocs.payload.PayloadDocumentation.responseFields;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith({ RestDocumentationExtension.class, SpringExtension.class })
@@ -52,5 +53,20 @@ public class ApiDocControllerTest {
                         responseFields(fieldWithPath("id").description("The id of the Product"),
                                 fieldWithPath("name").description("The name of the Product"),
                                 fieldWithPath("detail").description("The detail of the Product"))));
+    }
+
+    @Test
+    public void openApiDocumentsOnlyAutomationApiEndpoints() throws Exception {
+        this.mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/v1/imports']").exists())
+                .andExpect(jsonPath("$.paths['/home']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/users']").doesNotExist());
+
+        this.mockMvc.perform(get("/v3/api-docs/automation-api"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/v1/imports']").exists())
+                .andExpect(jsonPath("$.paths['/home']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/users']").doesNotExist());
     }
 }
