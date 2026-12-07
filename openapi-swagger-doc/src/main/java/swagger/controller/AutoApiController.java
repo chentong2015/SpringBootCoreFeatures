@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import swagger.swagger.AutomationApi;
+import swagger.config.AutomationApi;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
@@ -19,9 +19,9 @@ public class AutoApiController {
     @GetMapping
     @AutomationApi
     @Tag(name = AutomationApi.TAG_IMPORTS)
-    @Operation(summary = "List imports",
-            description = "Returns a page of imports that are still in progress or awaiting action. "
-                    + "Pagination metadata is returned in the response headers.")
+    @Operation(summary = "List imports", description =
+            "Returns a page of imports that are still in progress or awaiting action. "
+            + "Pagination metadata is returned in the response headers.")
     @ApiResponse(responseCode = "200", description = "Page of imports")
     public ResponseEntity<String> listImports() {
         System.out.println("test auto api");

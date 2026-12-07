@@ -2,7 +2,10 @@ package swagger.controller;
 
 import org.springframework.web.bind.annotation.*;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 @RestController
+@RequestMapping(value = "/v1", produces = APPLICATION_JSON_VALUE)
 public class ApiController {
 
     @GetMapping("/home")

@@ -7,13 +7,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import swagger.model.Product;
-import swagger.swagger.AutomationApi;
+import swagger.config.AutomationApi;
 
 import java.util.List;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 @RestController
+@RequestMapping(value = "/v1", produces = APPLICATION_JSON_VALUE)
 public class ApiDocController {
 
     // TODO. 使用Swagger注解来丰富API的说明 => 可定义到上层接口中

@@ -1,4 +1,4 @@
-package swagger.swagger;
+package swagger.config;
 
 import io.swagger.v3.oas.models.info.Info;
 import org.springdoc.core.filters.GlobalOpenApiMethodFilter;
@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @ConditionalOnProperty(name = "swagger.enabled", havingValue = "true")
-public class AutomationApiOpenApiConfiguration {
+public class AutomationApiOpenApiConfig {
 
     public static final String AUTOMATION_API_GROUP = "automation-api";
     public static final String AUTOMATION_API_TITLE = "Automation API";
