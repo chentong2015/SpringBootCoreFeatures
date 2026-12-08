@@ -1,0 +1,19 @@
+TODO. Swagger 2: 旧版本文档
+https://springfox.github.io/springfox/docs/current/#quick-start-guides
+
+http://localhost:8080/swagger-ui.html
+http://localhost:8080/v2/api-docs        Json格式的API文档
+http://localhost:8080/v2/api-docs.yaml   yaml文档配置文件
+
+
+<!-- 从老版本springfox-swagger2迁移到springdoc-openapi -->
+<dependency>
+    <groupId>io.springfox</groupId>
+    <artifactId>springfox-boot-starter</artifactId>
+    <version>3.0.0</version>
+</dependency>
+<dependency>
+    <groupId>io.springfox</groupId>
+    <artifactId>springfox-swagger2</artifactId>
+    <version>3.0.0</version>
+</dependency>

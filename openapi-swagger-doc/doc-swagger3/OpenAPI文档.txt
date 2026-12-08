@@ -1,0 +1,6 @@
+TODO. OpenAPI Specification Swagger 3 衍生规范
+https://springdoc.org/#getting-started
+https://springdoc.org/properties.html
+
+http://localhost:8080/swagger-ui/index.html UI格式API文档
+http://localhost:8080/v3/api-docs           Json格式的API文档

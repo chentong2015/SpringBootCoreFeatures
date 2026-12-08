@@ -21,27 +21,15 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.4.1</version>
+            <version>4.0.4</version>
         </dependency>
 
         <!-- TODO. springdoc-openapi supports Swagger UI -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.8.5</version>
+            <version>2.3.0</version>
         </dependency>
-
-        <!-- 从老版本springfox-swagger2迁移到springdoc-openapi
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-boot-starter</artifactId>
-            <version>3.0.0</version>
-        </dependency>
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-swagger2</artifactId>
-            <version>3.0.0</version>
-        </dependency> -->
 
         <dependency>
             <groupId>org.hibernate.validator</groupId>
@@ -49,24 +37,30 @@
             <version>9.0.0.CR1</version>
         </dependency>
 
-        <!-- TODO. springdoc-openapi注解的测试API
+        <!-- TODO. springdoc-openapi注解测试API: 必须和Boot版本兼容
          Create accurate documentation for RESTful APIs and test -->
         <dependency>
             <groupId>org.springframework.restdocs</groupId>
             <artifactId>spring-restdocs-core</artifactId>
-            <version>3.0.3</version>
+            <version>4.0.3</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.restdocs</groupId>
             <artifactId>spring-restdocs-mockmvc</artifactId>
-            <version>3.0.3</version>
+            <version>4.0.3</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <version>3.4.1</version>
+            <version>4.0.4</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <version>4.0.4</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
