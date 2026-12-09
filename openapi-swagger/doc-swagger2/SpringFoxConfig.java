@@ -1,4 +1,4 @@
-package swagger.config;
+package swagger.swagger;
 
 // @Configuration
 // @EnableSwagger2 老版本SpringFox的配置

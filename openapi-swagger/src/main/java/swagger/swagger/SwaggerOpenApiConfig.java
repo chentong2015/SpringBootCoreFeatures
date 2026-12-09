@@ -1,6 +1,11 @@
-package swagger.config;
+package swagger.swagger;
 
 import org.springdoc.core.filters.GlobalOpenApiMethodFilter;
+import org.springdoc.core.properties.SwaggerUiConfigProperties;
+import org.springdoc.core.properties.SwaggerUiOAuthProperties;
+import org.springdoc.core.providers.ObjectMapperProvider;
+import org.springdoc.webmvc.ui.SwaggerIndexTransformer;
+import org.springdoc.webmvc.ui.SwaggerWelcomeCommon;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +24,15 @@ public class SwaggerOpenApiConfig {
     public static final String AUTOMATION_API_GROUP = "automation-api";
     public static final String AUTOMATION_API_TITLE = "Automation API";
     public static final String AUTOMATION_API_DESCRIPTION = "API used by the automation scripts (imports, exports, migrations)";
+
+    @Bean
+    public SwaggerIndexTransformer swaggerIndexTransformer(
+            SwaggerUiConfigProperties swaggerUiConfig,
+            SwaggerUiOAuthProperties swaggerUiOAuthProperties,
+            SwaggerWelcomeCommon swaggerWelcomeCommon,
+            ObjectMapperProvider objectMapperProvider) {
+        return new CustomSwaggerIndexPageTransformer(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
+    }
 
     // TODO. 全局过滤并暴露特定的API端口
     @Bean

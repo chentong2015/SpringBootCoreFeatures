@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import swagger.model.Product;
-import swagger.config.AutomationApi;
+import swagger.swagger.AutomationApi;
 
 import java.util.List;
 

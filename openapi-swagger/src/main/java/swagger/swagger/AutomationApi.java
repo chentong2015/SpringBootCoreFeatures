@@ -1,4 +1,4 @@
-package swagger.config;
+package swagger.swagger;
 
 import java.lang.annotation.*;
 
