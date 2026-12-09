@@ -10,9 +10,9 @@
         <module name="spring-boot-tester1" />
         <module name="scheduling" />
         <module name="spring-boot-tester2" />
+        <module name="openapi-swagger" />
         <module name="caching" />
         <module name="webpage-thymeleaf" />
-        <module name="openapi-swagger-doc" />
       </profile>
     </annotationProcessing>
   </component>

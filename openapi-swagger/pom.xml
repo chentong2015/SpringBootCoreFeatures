@@ -9,7 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>openapi-swagger-doc</artifactId>
+    <artifactId>openapi-swagger</artifactId>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
