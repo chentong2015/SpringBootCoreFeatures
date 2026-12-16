@@ -13,12 +13,12 @@ import org.springframework.web.servlet.resource.TransformedResource;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-public class CustomSwaggerIndexPageTransformer extends SwaggerIndexPageTransformer {
+public class CustomSwaggerPageTransformer extends SwaggerIndexPageTransformer {
 
-    public CustomSwaggerIndexPageTransformer(SwaggerUiConfigProperties swaggerUiConfig,
-                                             SwaggerUiOAuthProperties swaggerUiOAuthProperties,
-                                             SwaggerWelcomeCommon swaggerWelcomeCommon,
-                                             ObjectMapperProvider objectMapperProvider) {
+    public CustomSwaggerPageTransformer(SwaggerUiConfigProperties swaggerUiConfig,
+                                        SwaggerUiOAuthProperties swaggerUiOAuthProperties,
+                                        SwaggerWelcomeCommon swaggerWelcomeCommon,
+                                        ObjectMapperProvider objectMapperProvider) {
         super(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
     }
 
@@ -28,7 +28,7 @@ public class CustomSwaggerIndexPageTransformer extends SwaggerIndexPageTransform
     public Resource transform(HttpServletRequest request, Resource resource, ResourceTransformerChain transformer) throws IOException {
         if ("swagger-ui.css".equals(resource.getFilename())) {
             String css = new String(resource.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-            css = css.replace("/*# sourceMappingURL=swagger-ui.css.map */", "");
+            css = css.replace("/*# sourceMappingURL=swagger-ui.css.map*/", "");
 
             return new TransformedResource(resource, css.getBytes(StandardCharsets.UTF_8));
         }

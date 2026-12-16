@@ -17,6 +17,6 @@ public class SwaggerTransConfig {
             SwaggerUiOAuthProperties swaggerUiOAuthProperties,
             SwaggerWelcomeCommon swaggerWelcomeCommon,
             ObjectMapperProvider objectMapperProvider) {
-        return new CustomSwaggerIndexPageTransformer(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
+        return new CustomSwaggerPageTransformer(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
     }
 }

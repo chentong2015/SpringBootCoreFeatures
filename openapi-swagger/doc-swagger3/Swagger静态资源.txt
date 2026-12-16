@@ -5,6 +5,6 @@ org.springframework.web.servlet.resource.NoResourceFoundException:
 No static resource swagger-ui.css.map for request '/swagger-ui/swagger-ui.css.map'.
 
 解决方案:
-1. 创建ControllerAdvice处理，忽略该资源请求
-2. 自定义修改Swagger UI CSS文件，设置custom-css-url属性
-4. 拦截CSS文件的加载，修改文件再返回 ?
+1. 自定义修改Swagger CSS文件，设置springdoc.swagger-ui.custom-css-url属性
+2. 创建ControllerAdvice，处理空资源请求异常
+3. 拦截CSS文件的加载，修改文件后再返回浏览器
