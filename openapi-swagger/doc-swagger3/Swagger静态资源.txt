@@ -1,9 +1,11 @@
-浏览器首次访问时会自动加载CSS文件中注释的Map文件(调试文件，非必须)
-NOT_FOUND异常不会影响Swagger UI正常使用
-org.springframework.web.servlet.resource.NoResourceFoundException:
-No static resource swagger-ui.css.map for request '/swagger-ui/swagger-ui.css.map'.
+/swagger-ui/index.html访问时自动加载CSS文件中注释的Map文件
+Map文件(调试文件，非必须)NOT_FOUND异常不会影响Swagger UI正常使用
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource swagger-ui.css.map for request '/swagger-ui/swagger-ui.css.map'.
+
+/v3/api-docs访问时自动加载.ico文件(仅用于浏览器显示)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico for request '/favicon.ico'.
 
 解决方案:
 1. 自定义修改Swagger CSS文件，设置swagger-ui.custom-css-url属性(不推荐，维护文件和版本兼容)
-2. 创建ControllerAdvice，处理空资源请求异常(造成全局影响)
+2. 创建ControllerAdvice，处理空资源请求异常(全局影响，控制多种资源缺失)
 3. 拦截CSS文件的加载，修改文件后再返回浏览器(企业级方案)

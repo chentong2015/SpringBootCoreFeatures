@@ -1,4 +1,4 @@
-TODO. OpenAPI Specification Swagger 3 衍生规范
+TODO. OpenAPI Specification Swagger 3 必须兼容Spring Boot版本
 https://springdoc.org/#getting-started
 https://springdoc.org/properties.html
 https://springdoc.org/#customizing-swagger-static-resources
