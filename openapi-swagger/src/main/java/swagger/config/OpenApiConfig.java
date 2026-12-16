@@ -1,48 +1,41 @@
-package swagger.swagger;
+package swagger.config;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
 import org.springdoc.core.filters.GlobalOpenApiMethodFilter;
-import org.springdoc.core.properties.SwaggerUiConfigProperties;
-import org.springdoc.core.properties.SwaggerUiOAuthProperties;
-import org.springdoc.core.providers.ObjectMapperProvider;
-import org.springdoc.webmvc.ui.SwaggerIndexTransformer;
-import org.springdoc.webmvc.ui.SwaggerWelcomeCommon;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Publishes the automation API (endpoints annotated with {@link AutomationApi})
- * as an OpenAPI specification at {@code /v3/api-docs/automation-api}.
- * <p>
- * Every generated OpenAPI specification is restricted to the automation endpoints,
- * so no internal/front-end endpoint is exposed in the API documentation.
- */
 @Configuration
 @ConditionalOnProperty(name = "swagger.enabled", havingValue = "true")
-public class SwaggerOpenApiConfig {
+public class OpenApiConfig {
 
-    public static final String AUTOMATION_API_GROUP = "automation-api";
-    public static final String AUTOMATION_API_TITLE = "Automation API";
-    public static final String AUTOMATION_API_DESCRIPTION = "API used by the automation scripts (imports, exports, migrations)";
+    @Value("${springdoc.version}")
+    private String appVersion;
 
     @Bean
-    public SwaggerIndexTransformer swaggerIndexTransformer(
-            SwaggerUiConfigProperties swaggerUiConfig,
-            SwaggerUiOAuthProperties swaggerUiOAuthProperties,
-            SwaggerWelcomeCommon swaggerWelcomeCommon,
-            ObjectMapperProvider objectMapperProvider) {
-        return new CustomSwaggerIndexPageTransformer(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
+    public OpenAPI customOpenAPI() {
+        License license = new License().name("Apache 2.0").url("http://springdoc.org");
+        Info info = new Info()
+                .title("My Open API Doc")
+                .version(appVersion)
+                .description("This is a sample Open API Doc")
+                .termsOfService("http://swagger.io/terms/")
+                .license(license);
+        return new OpenAPI().info(info);
     }
 
-    // TODO. 全局过滤并暴露特定的API端口
+    // TODO. 配置全局API端口过滤器
     @Bean
     public GlobalOpenApiMethodFilter automationApiOnlyMethodFilter() {
         return method -> method.isAnnotationPresent(AutomationApi.class);
     }
 
-    // TODO.
-    //  不创建分组则暴露到/swagger-ui/index.html和/v3/api-docs路径
-    //  创建分组则暴露到/swagger-ui/index.html和/v3/api-docs/automation-api路径
+    // TODO. 默认暴露到/swagger-ui/index.html和/v3/api-docs路径
+    //  创建分组则暴露到/v3/api-docs/automation-api特定路径
     // @Bean
     // public GroupedOpenApi automationApiGroup() {
     //     return GroupedOpenApi.builder()

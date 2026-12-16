@@ -1,4 +1,4 @@
-package swagger.swagger;
+package swagger.transformer;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springdoc.core.properties.SwaggerUiConfigProperties;
@@ -10,12 +10,8 @@ import org.springframework.core.io.Resource;
 import org.springframework.web.servlet.resource.ResourceTransformerChain;
 import org.springframework.web.servlet.resource.TransformedResource;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.stream.Collectors;
 
 public class CustomSwaggerIndexPageTransformer extends SwaggerIndexPageTransformer {
 
@@ -26,10 +22,10 @@ public class CustomSwaggerIndexPageTransformer extends SwaggerIndexPageTransform
         super(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
     }
 
-    // TODO. 在SwaggerUI的CSS被浏览器加载之前, 移除CSS中的Source Map声明, 避免NOT_FOUND异常
+    // TODO. 在SwaggerUI的CSS被浏览器加载之前, 移除CSS中的Source Map声明
+    //  避免由于文件无法请求造成的NOT_FOUND异常
     @Override
     public Resource transform(HttpServletRequest request, Resource resource, ResourceTransformerChain transformer) throws IOException {
-
         if ("swagger-ui.css".equals(resource.getFilename())) {
             String css = new String(resource.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
             css = css.replace("/*# sourceMappingURL=swagger-ui.css.map */", "");
