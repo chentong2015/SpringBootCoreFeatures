@@ -1,4 +1,4 @@
-package swagger.transformer;
+package swagger.resources;
 
 import org.springdoc.core.properties.SwaggerUiConfigProperties;
 import org.springdoc.core.properties.SwaggerUiOAuthProperties;
@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class SwaggerTransConfig {
+public class SwaggerResourceConfig {
 
     @Bean
     public SwaggerIndexTransformer swaggerIndexTransformer(

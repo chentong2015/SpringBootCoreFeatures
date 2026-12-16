@@ -1,4 +1,4 @@
-package swagger.transformer;
+package swagger.resources;
 
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;

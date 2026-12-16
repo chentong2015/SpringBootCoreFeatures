@@ -1,4 +1,4 @@
-package swagger.transformer;
+package swagger.resources;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springdoc.core.properties.SwaggerUiConfigProperties;
@@ -22,8 +22,8 @@ public class CustomSwaggerPageTransformer extends SwaggerIndexPageTransformer {
         super(swaggerUiConfig, swaggerUiOAuthProperties, swaggerWelcomeCommon, objectMapperProvider);
     }
 
-    // TODO. 在SwaggerUI的CSS被浏览器加载之前, 移除CSS中的Source Map声明
-    //  避免由于文件无法请求造成的NOT_FOUND异常
+    // TODO. 处理Swagger静态资源的加载文件，特殊文件无法获取
+    // 在SwaggerUI的CSS被浏览器加载之前, 移除CSS中的Source Map声明
     @Override
     public Resource transform(HttpServletRequest request, Resource resource, ResourceTransformerChain transformer) throws IOException {
         if ("swagger-ui.css".equals(resource.getFilename())) {
